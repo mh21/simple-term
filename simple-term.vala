@@ -203,7 +203,8 @@ class TerminalWindow : Gtk.Window
     private bool key_press_event_cb(Gdk.EventKey event)
     {
         if ((event.state & key_mask) == (Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.CONTROL_MASK)) {
-            switch (event.keyval) {
+            // Caps Lock and virtual keyboards like wtype send lower case despite Shift
+            switch (Gdk.keyval_to_upper(event.keyval)) {
             case Gdk.Key.C:
                 terminal.copy_clipboard_format(Vte.Format.TEXT);
                 return true;
